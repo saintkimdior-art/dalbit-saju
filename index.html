@@ -600,7 +600,7 @@ const OWNER_CONFIG = {
   photoPath: 'netlify/functions/img/',  // 사진이 있는 폴더
   photoExt: '.jpg.jpg',                 // 사진 파일 끝 이름 (life.jpg.jpg)
      // true로 바꾸면 img/상품id.jpg 사진을 카드에 씀 (예: img/wealth.jpg)
-  biz: { name: '운틈', ceo: '(대표자명)', regNo: '(사업자등록번호)', mailOrder: '(통신판매업신고번호)', address: '(사업장 주소)', email: '(고객센터 이메일)' }
+  biz: { name: '뷰온 ZIP', service: '운틈', ceo: '김현숙', regNo: '741-73-00065', mailOrder: '(신고 진행 중)', address: '전북특별자치도 전주시 완산구 세내로 285, 3층 301호(효자동3가)', tel: '063-228-8010', email: 'saintkimdior@gmail.com' }
 };
 const LIVE = OWNER_CONFIG.mode === 'live';
 const DEFAULTS = { aiProv: 'mock', aiKey: '', aiModel: '', payMode: 'test', tossKey: '' };
@@ -1226,7 +1226,7 @@ function renderPolicy(k) {
   const T = {
     terms: ['이용약관', [`이 약관은 ${B.name}(이하 "회사")가 제공하는 사주·운세 콘텐츠 서비스의 이용 조건을 정합니다.`, '서비스의 풀이는 명리학과 AI를 바탕으로 한 참고용 콘텐츠이며, 의료·법률·투자 등 전문적인 판단을 대신하지 않습니다.', '유료 콘텐츠는 결제 완료 후 즉시 제공되며, 이용자는 입력 정보를 정확하게 입력할 책임이 있습니다.', '이용자는 서비스의 풀이 내용을 무단으로 복제·배포하여 상업적으로 이용할 수 없습니다.', '회사는 서비스 개선을 위해 내용을 변경할 수 있으며, 중요한 변경은 사전에 안내합니다.']],
     privacy: ['개인정보처리방침', ['수집 항목: 이름(닉네임), 성별, 생년월일, 태어난 시간, 결제 정보(결제대행사 처리).', '이용 목적: 사주 풀이 생성, 결제 확인, 고객 문의 응대.', '입력 정보는 풀이 생성을 위해 AI 서버로 전송되며, 회사 서버에 별도로 저장하지 않습니다. 이용 기록은 이용자의 기기(브라우저)에 저장됩니다.', '결제 정보는 토스페이먼츠가 처리하며, 회사는 카드번호를 저장하지 않습니다.', `개인정보 문의: ${B.email}`]],
-    refund: ['환불정책', ['유료 풀이는 결제 즉시 제공되는 디지털 콘텐츠로, 열람이 시작된 후에는 전자상거래법에 따라 청약철회가 제한될 수 있습니다. (결제 전 이 내용을 안내합니다.)', '풀이가 정상적으로 제공되지 않은 경우(오류, 중복 결제 등)에는 전액 환불합니다.', `환불 문의: ${B.email} (결제일, 상품명, 결제자명을 알려 주세요)`, '환불은 확인 후 영업일 기준 3~5일 안에 결제 수단으로 처리됩니다.']]
+    refund: ['환불정책', ['[상품 제공 방식] 운틈의 모든 상품은 실물 배송이 없는 디지털 콘텐츠이며, 결제가 완료되는 즉시 화면에서 풀이가 제공됩니다. 제공 기간: 결제 즉시(배송 없음). 결제한 풀이는 같은 기기·브라우저의 \'다시보기\'에서 다시 볼 수 있습니다.', '[청약철회 제한] 풀이 열람이 시작된 디지털 콘텐츠는 「전자상거래 등에서의 소비자보호에 관한 법률」 제17조 제2항 제5호에 따라 청약철회가 제한됩니다. 이 내용은 결제 전 화면에 안내합니다.', '[전액 환불] 다음의 경우 결제일로부터 7일 이내 요청 시 전액 환불합니다: ① 결제 후 오류로 풀이가 제공되지 않은 경우 ② 같은 상품이 중복 결제된 경우 ③ 결제 후 풀이를 열람하지 않은 경우 ④ 표시·광고된 내용과 제공된 내용이 현저히 다른 경우(이때는 안 날부터 30일, 공급일부터 3개월 이내).', `[환불 신청 방법] 고객센터 ${B.tel} 또는 이메일 ${B.email} 로 결제일, 상품명, 결제자 이름을 알려 주세요.`, '[처리 기간] 확인 후 영업일 기준 3일 이내에 환불을 진행하며, 카드 결제는 카드사 사정에 따라 취소 반영까지 3~7영업일이 걸릴 수 있습니다.', `[판매자 정보] 상호 ${B.name} · 대표자 ${B.ceo} · 사업자등록번호 ${B.regNo} · ${B.address}`]]
   }[k];
   view().innerHTML = `<div class="back"><a href="#tab-saju">‹ 홈</a></div><section class="pd policy"><h1>${T[0]}</h1><p class="flag">예시 문서예요 — 운영 전에 꼭 검토하고 고쳐 주세요</p>${T[1].map((x, i) => `<p><b>제${i + 1}조</b> ${esc(x)}</p>`).join('')}</section>`;
 }
@@ -1246,7 +1246,7 @@ $('#resetSales').onclick = () => { store.set('sales', []); store.set('unlocked',
 document.querySelectorAll('.dim').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.classList.remove('on'); }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.dim.on').forEach(d => d.classList.remove('on')); });
 if (LIVE) $('#gearBtn').hidden = true;
-$('#foot').innerHTML = `<nav><a href="#terms">이용약관</a><a href="#privacy"><b>개인정보처리방침</b></a><a href="#refund">환불정책</a><a href="#history">다시보기</a></nav><p>${esc(OWNER_CONFIG.biz.name)} · 대표 ${esc(OWNER_CONFIG.biz.ceo)} · 사업자등록번호 ${esc(OWNER_CONFIG.biz.regNo)}<br>통신판매업신고 ${esc(OWNER_CONFIG.biz.mailOrder)} · ${esc(OWNER_CONFIG.biz.address)}<br>고객센터 ${esc(OWNER_CONFIG.biz.email)}</p><p>상품 이미지는 AI로 만든 가상 인물입니다.</p><p>© ${THIS_YEAR} 운틈. 사주 풀이는 참고용 콘텐츠예요.</p>`;
+$('#foot').innerHTML = `<nav><a href="#terms">이용약관</a><a href="#privacy"><b>개인정보처리방침</b></a><a href="#refund">환불정책</a><a href="#history">다시보기</a></nav><p>상호 ${esc(OWNER_CONFIG.biz.name)} (서비스명 ${esc(OWNER_CONFIG.biz.service)}) · 대표자 ${esc(OWNER_CONFIG.biz.ceo)}<br>사업자등록번호 ${esc(OWNER_CONFIG.biz.regNo)} · 통신판매업신고 ${esc(OWNER_CONFIG.biz.mailOrder)}<br>사업장 주소 ${esc(OWNER_CONFIG.biz.address)}<br>고객센터 ${esc(OWNER_CONFIG.biz.tel)} (평일 10:00~18:00) · ${esc(OWNER_CONFIG.biz.email)}</p><p>상품 이미지는 AI로 만든 가상 인물입니다.</p><p>사주 풀이는 전통 명리학을 바탕으로 한 재미·참고용 콘텐츠이며, 미래를 확정적으로 예측하지 않습니다. 만 14세 미만은 보호자 동의 후 이용해 주세요.</p><p>© ${THIS_YEAR} 뷰온 ZIP · 운틈</p>`;
 
 /* ================= 18. 시작 ================= */
 window.addEventListener('hashchange', route);
