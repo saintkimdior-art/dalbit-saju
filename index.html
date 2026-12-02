@@ -131,6 +131,12 @@ footer nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:10px}footer na
 :focus-visible{outline:3px solid rgba(212,179,120,.7);outline-offset:2px}
 @media(min-width:560px){body{padding:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Netlify 무료 배지(오른쪽 아래, 높이 약 60px)와 겹치지 않게 아래 여백 확보 */
+.app{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+.paybar{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+#toast{bottom:calc(156px + env(safe-area-inset-bottom))}
+footer#foot{padding-bottom:70px}
 </style>
 </head>
 <body>
