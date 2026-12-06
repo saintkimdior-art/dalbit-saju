@@ -144,7 +144,7 @@ footer#foot{padding-bottom:70px}
   <header>
     <div class="hd">
       <a class="logo" href="#tab-saju" aria-label="운틈 홈"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 4a12 12 0 1 0 8 19A10 10 0 0 1 20 4z" fill="#D4B378"/><path d="M14 9l3 14" stroke="#0B0D13" stroke-width="2.4" stroke-linecap="round"/><circle cx="25" cy="7" r="1.6" fill="#F1E3C1"/></svg>운틈<small>운이 들어오는 틈</small></a>
-      <div><a class="ib" href="#history" aria-label="다시보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></a><button class="ib" id="gearBtn" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+      <div><a class="ib" href="#history" aria-label="다시보기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></a></div>
     </div>
     <nav id="tabs" aria-label="메뉴"></nav>
   </header>
@@ -164,17 +164,6 @@ footer#foot{padding-bottom:70px}
   <p class="mut" style="margin-top:12px;font-size:12px;text-align:center">디지털 콘텐츠 특성상 열람 후에는 청약철회가 제한될 수 있어요. <a href="#refund" style="text-decoration:underline">환불정책</a></p>
 </div></div>
 
-<div class="dim" id="setDim" role="dialog" aria-modal="true" aria-labelledby="setT"><div class="sheet"><div class="grab"></div>
-  <div class="sh"><h2 id="setT">설정 (운영자용)</h2><button class="ib" data-close aria-label="닫기">✕</button></div>
-  <label class="lab" for="aiProv">AI 종류</label><select id="aiProv"><option value="mock">예시 풀이 (API 없이)</option><option value="server">내 서버 (/api/reading)</option><option value="openai">OpenAI 직접</option><option value="gemini">Gemini 직접</option></select>
-  <label class="lab" for="aiKey">API 키 (직접 연결할 때만)</label><input class="inp" id="aiKey" type="password" autocomplete="off">
-  <label class="lab" for="aiModel">모델 이름 (비우면 기본)</label><input class="inp" id="aiModel">
-  <label class="lab" for="payModeSel">결제 방식</label><select id="payModeSel"><option value="test">테스트 결제 (진짜 돈 안 나가요)</option><option value="toss">토스페이먼츠</option><option value="free">모두 무료 공개</option></select>
-  <label class="lab" for="tossKey">토스 클라이언트 키</label><input class="inp" id="tossKey" autocomplete="off" placeholder="test_ck_...">
-  <span class="lab">판매 기록 (이 기기)</span><div class="stat"><div><span class="mut">결제 건수</span><b id="stCount">0건</b></div><div><span class="mut">매출 합계</span><b id="stSum">0원</b></div></div>
-  <button class="cta ghost" id="resetSales" style="margin-top:10px">판매·잠금 기록 지우기</button>
-  <button class="cta" id="saveSet" style="margin-top:12px">저장하기</button>
-</div></div>
 <div id="toast" role="status"></div>
 
 <script>/* korean-lunar-calendar (MIT) */
@@ -596,21 +585,16 @@ const FUTURE0 = NOW.getMonth() >= 9 ? THIS_YEAR + 1 : THIS_YEAR; // 10월부터�
 
 /* ================= 1. 운영자 설정 ================= */
 /* ★★★ 운영자가 여기만 고치면 돼요 ★★★
-   mode: 'test' = 연습용(톱니바퀴로 설정 바꾸기 가능) / 'live' = 실제 운영(아래 값으로 고정, 손님에게 톱니바퀴 안 보임) */
+   결제·AI 설정 화면은 없앴어요. 비밀 열쇠는 전부 Netlify 금고(환경변수)에 있어요. */
 const OWNER_CONFIG = {
-  mode: 'live',
-  aiProv: 'server',     // 'server' = Netlify 금고의 AI 사용
-  payMode: 'toss',      // 'toss' = 토스페이먼츠 결제
-  tossKey: 'test_ck_c19AWFeMkse7yJLpIHJspCHGNzapY1PWzj',          // 토스 클라이언트 키 (test_ck_... 또는 live_ck_...)
+  tossKey: 'test_ck_c19AWFeMkse7yJLpIHJspCHGNzapY1PWzj',          // 토스 '클라이언트 키'만! (test_ck_... 또는 live_ck_...). 시크릿 키(_sk_)는 절대 여기 넣지 마세요
   photoCards: true,
   photoPath: 'netlify/functions/img/',  // 사진이 있는 폴더
   photoExt: '.jpg.jpg',                 // 사진 파일 끝 이름 (life.jpg.jpg)
      // true로 바꾸면 img/상품id.jpg 사진을 카드에 씀 (예: img/wealth.jpg)
   biz: { name: '뷰온 ZIP', service: '운틈', ceo: '김현숙', regNo: '741-73-00065', mailOrder: '(신고 진행 중)', address: '전북특별자치도 전주시 완산구 세내로 285, 3층 301호(효자동3가)', tel: '063-228-8010', email: 'saintkimdior@gmail.com' }
 };
-const LIVE = OWNER_CONFIG.mode === 'live';
-const DEFAULTS = { aiProv: 'mock', aiKey: '', aiModel: '', payMode: 'test', tossKey: '' };
-let cfg = LIVE ? Object.assign({}, DEFAULTS, OWNER_CONFIG) : Object.assign({}, DEFAULTS, store.get('cfg', {}));
+const cfg = { tossKey: OWNER_CONFIG.tossKey };
 
 /* ================= 2. 오행 기본 자료 ================= */
 const EL = ['목', '화', '토', '금', '수'];
@@ -933,20 +917,12 @@ function readForm(f) {
 }
 
 /* ================= 7. AI 풀이 ================= */
-async function callAI(prompt) {
+async function callAI(prod, idx, ctx, key) {
   const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 26000);
-  let text;
-  if (cfg.aiProv === 'openai') {
-    const r = await fetch('https://api.openai.com/v1/chat/completions', { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + cfg.aiKey }, body: JSON.stringify({ model: cfg.aiModel || 'gpt-5-mini', response_format: { type: 'json_object' }, messages: [{ role: 'user', content: prompt }] }) });
-    if (!r.ok) throw new Error('OpenAI ' + r.status); text = (await r.json()).choices[0].message.content;
-  } else if (cfg.aiProv === 'gemini') {
-    const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(cfg.aiModel || 'gemini-4-hydrogen')}:generateContent`, { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json', 'x-goog-api-key': cfg.aiKey }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } }) });
-    if (!r.ok) throw new Error('Gemini ' + r.status); text = (await r.json()).candidates[0].content.parts.filter(p => !p.thought).map(p => p.text).join('');
-  } else if (cfg.aiProv === 'server') {
-    const r = await fetch('/api/reading', { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt }) });
-    if (!r.ok) throw new Error('server ' + r.status); text = (await r.json()).text;
-  } else throw new Error('mock');
-  return JSON.parse(text);
+  const r = await fetch('/api/reading', { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pid: prod.id, idx, ctx, receipt: idx > 0 ? getReceipt(key) : undefined }) });
+  if (!r.ok) throw new Error('server ' + r.status);
+  return JSON.parse((await r.json()).text);
 }
 function sajuSummary(a, label) {
   const S = a.S, P = S.pillars, g = S.gods;
@@ -957,21 +933,12 @@ function sajuSummary(a, label) {
 신살: ${S.sinsal.join(', ') || '없음'} · 대운 ${S.startAge}세 시작${a.cur ? `, 현재 ${a.cur.age}세 ${gzKo(a.cur)}(${a.cur.god})` : ''}${a.next ? `, 다음 ${a.next.age}세 ${gzKo(a.next)}(${a.next.god})` : ''}
 세운: ${a.years.map(y => `${y.yr} ${gzKo(y)}(${y.god}${y.samjae ? ',' + y.samjae : ''})`).join(' / ')}`;
 }
-function buildPrompt(prod, idx, a, extra) {
-  const ch = prod.ch[idx];
-  return `당신은 사주 앱 '운틈'의 따뜻하고 현대적인 한국어 명리 상담가입니다.
-규칙: 겁주거나 단정하지 말 것. 사주 근거(십신·오행·대운·세운)를 쉬운 말로 자연스럽게 섞어 설명. 구체적인 해(연도)와 행동 조언을 넣을 것. 의료·투자·법률은 단정하지 말 것. 존댓말, 이름을 불러 줄 것.
-오늘: ${NOW.getFullYear()}년 ${NOW.getMonth() + 1}월 ${NOW.getDate()}일
-상품: ${prod.title} — 제${idx + 1}장 「${ch.t}」 (초점: ${ch.f})
-${sajuSummary(a, prod.input === 'child' ? '자녀' : '본인')}${extra.partner ? '\n' + sajuSummary(extra.partner, '상대') + `\n궁합 계산: 일간관계 ${extra.cp.rel}, 일지합 ${extra.cp.hap}, 일지충 ${extra.cp.chung}, 점수 ${extra.cp.score}` : ''}${extra.exam ? `\n시험: ${extra.exam}` : ''}
-분량: 7~10문장, 2~3문단. 제목·목록·마크다운 없이 문단만. 문단 사이는 \\n\\n.
-JSON으로만 답하세요: {"body":"..."}`;
+function buildContext(prod, a, extra) {
+  return `${sajuSummary(a, prod.input === 'child' ? '자녀' : '본인')}${extra.partner ? '\n' + sajuSummary(extra.partner, '상대') + `\n궁합 계산: 일간관계 ${extra.cp.rel}, 일지합 ${extra.cp.hap}, 일지충 ${extra.cp.chung}, 점수 ${extra.cp.score}` : ''}${extra.exam ? `\n시험: ${extra.exam}` : ''}`;
 }
-async function writeChapter(prod, idx, a, extra) {
+async function writeChapter(prod, idx, a, extra, key) {
   const ch = prod.ch[idx];
-  if (cfg.aiProv !== 'mock') {
-    try { const r = await callAI(buildPrompt(prod, idx, a, extra)); if (r && r.body && r.body.length > 40) return { body: r.body, src: 'ai' }; } catch (e) { console.warn('AI', e); }
-  }
+  try { const r = await callAI(prod, idx, buildContext(prod, a, extra), key); if (r && r.body && r.body.length > 40) return { body: r.body, src: 'ai' }; } catch (e) { console.warn('AI', e); }
   return { body: mockChapter(ch.k, a, prod, prod.ch.slice(0, idx).filter(c => c.k === ch.k).length, extra), src: 'mock' };
 }
 async function pool(items, n, fn) { const q = items.slice(); await Promise.all(Array.from({ length: n }, async () => { while (q.length) await fn(q.shift()); })); }
@@ -1063,12 +1030,14 @@ function saveHist() {
   hist.unshift({ key: c.key, pid: c.prod.id, pA: c.a.p, pB: c.b && c.b.p, exam: c.extra.exam, chapters: c.chapters, srcAI: c.srcAI, t: Date.now() });
   store.set('hist', hist.slice(0, 30));
 }
-const isUnlocked = key => cfg.payMode === 'free' || store.get('unlocked', []).includes(key);
+/* 결제 확인 도장(영수증): 서버가 토스 승인을 확인한 뒤에만 내려줘요. 이 기기에 보관해요. */
+const getReceipt = key => (store.get('receipts', {}) || {})[key] || '';
+const isUnlocked = key => !!getReceipt(key);
 async function fillRest() {
   const c = current, todo = c.prod.ch.map((_, i) => i).filter(i => !c.chapters[i]);
   c.unlocked = true;
   if (location.hash === '#result') renderResult();
-  await pool(todo, 3, async i => { const r = await writeChapter(c.prod, i, c.a, c.extra); if (current !== c) return; c.chapters[i] = r.body; if (r.src === 'ai') c.srcAI = true; saveHist(); if (location.hash === '#result') updateChapter(i); });
+  await pool(todo, 3, async i => { const r = await writeChapter(c.prod, i, c.a, c.extra, c.key); if (current !== c) return; c.chapters[i] = r.body; if (r.src === 'ai') c.srcAI = true; saveHist(); if (location.hash === '#result') updateChapter(i); });
 }
 
 /* ================= 12. 결과 화면 ================= */
@@ -1123,20 +1092,21 @@ function openPay() {
   const p = current.prod;
   $('#payPrice').textContent = won(p.price); $('#payName').textContent = p.title + ' 전체 풀이';
   $('#payGo').textContent = won(p.price) + ' 결제하기';
-  $('#payMode').innerHTML = cfg.payMode === 'toss' ? '토스페이먼츠 결제창으로 이동해요.' : '<span class="flag">테스트 모드</span> 실제 결제 없이 과정을 체험해요.';
+  $('#payMode').textContent = '토스페이먼츠 결제창으로 이동해요.';
   $('#payDim').classList.add('on');
 }
 $('#payMethods').onclick = e => { const b = e.target.closest('.pm'); if (!b) return; payMethod = b.dataset.v; $('#payMethods').querySelectorAll('.pm').forEach(x => x.setAttribute('aria-pressed', x === b)); };
 $('#payGo').onclick = async () => {
   const btn = $('#payGo'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> 결제 중...';
-  try { if (cfg.payMode === 'toss') await payWithToss(); else { await sleep(1300); unlock(current.prod.price, '테스트'); } }
+  try { await payWithToss(); }
   catch (e) { toast(e.message || '결제가 취소되었어요'); }
   btn.disabled = false; btn.textContent = won(current.prod.price) + ' 결제하기';
 };
-function unlock(amount, kind) {
-  const u = store.get('unlocked', []); if (!u.includes(current.key)) u.push(current.key); store.set('unlocked', u.slice(-200));
-  const s = store.get('sales', []); s.push({ t: Date.now(), amount, kind, pid: current.prod.id }); store.set('sales', s);
-  $('#payDim').classList.remove('on'); toast(kind === '테스트' ? '결제 완료(테스트)! 나머지 풀이를 쓰고 있어요 ✨' : '결제 완료! 나머지 풀이를 쓰고 있어요 ✨');
+function unlock(receipt) {
+  const rc = store.get('receipts', {}) || {}; rc[current.key] = receipt;
+  const keys = Object.keys(rc); if (keys.length > 200) delete rc[keys[0]];
+  store.set('receipts', rc);
+  $('#payDim').classList.remove('on'); toast('결제 완료! 나머지 풀이를 쓰고 있어요 ✨');
   fillRest();
   setTimeout(() => { const el = $('#ch-1'); el && el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 400);
 }
@@ -1161,7 +1131,8 @@ async function handleTossReturn() {
   try {
     const r = await fetch('/api/confirm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ paymentKey: q.get('paymentKey'), orderId: q.get('orderId'), amount: Number(q.get('amount')) }) });
     if (!r.ok) throw new Error();
-    await start(prod, pend.pA, pend.pB, pend.exam); unlock(Number(q.get('amount')), '토스');
+    const d = await r.json(); if (!d.receipt) throw new Error();
+    await start(prod, pend.pA, pend.pB, pend.exam); unlock(d.receipt);
   } catch (e) { toast('결제 승인에 실패했어요. 결제가 되었다면 고객센터로 알려 주세요.', 6000); await start(prod, pend.pA, pend.pB, pend.exam); }
   store.set('pending', null); return true;
 }
@@ -1237,21 +1208,9 @@ function renderPolicy(k) {
   view().innerHTML = `<div class="back"><a href="#tab-saju">‹ 홈</a></div><section class="pd policy"><h1>${T[0]}</h1>${T[1].map((x, i) => `<p><b>제${i + 1}조</b> ${esc(x)}</p>`).join('')}</section>`;
 }
 
-/* ================= 17. 설정 ================= */
-function fillSettings() {
-  for (const k of ['aiProv', 'aiKey', 'aiModel', 'payModeSel', 'tossKey']) $('#' + k).value = k === 'payModeSel' ? cfg.payMode : cfg[k];
-  const s = store.get('sales', []); $('#stCount').textContent = s.length + '건'; $('#stSum').textContent = won(s.reduce((a, x) => a + x.amount, 0));
-}
-$('#gearBtn').onclick = () => { fillSettings(); $('#setDim').classList.add('on'); };
-$('#saveSet').onclick = () => {
-  const n = { aiProv: $('#aiProv').value, aiKey: $('#aiKey').value.trim(), aiModel: $('#aiModel').value.trim(), payMode: $('#payModeSel').value, tossKey: $('#tossKey').value.trim() };
-  if (/_sk_/.test(n.tossKey)) return toast('시크릿 키는 넣으면 안 돼요! 클라이언트 키(…_ck_…)를 넣어 주세요', 4000);
-  cfg = n; store.set('cfg', cfg); $('#setDim').classList.remove('on'); toast('설정을 저장했어요'); route();
-};
-$('#resetSales').onclick = () => { store.set('sales', []); store.set('unlocked', []); fillSettings(); toast('판매·잠금 기록을 지웠어요'); };
+/* ================= 17. 창 닫기 ================= */
 document.querySelectorAll('.dim').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.classList.remove('on'); }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.dim.on').forEach(d => d.classList.remove('on')); });
-if (LIVE) $('#gearBtn').hidden = true;
 $('#foot').innerHTML = `<nav><a href="#terms">이용약관</a><a href="#privacy"><b>개인정보처리방침</b></a><a href="#refund">환불정책</a><a href="#history">다시보기</a></nav><p>상호 ${esc(OWNER_CONFIG.biz.name)} (서비스명 ${esc(OWNER_CONFIG.biz.service)}) · 대표자 ${esc(OWNER_CONFIG.biz.ceo)}<br>사업자등록번호 ${esc(OWNER_CONFIG.biz.regNo)} · 통신판매업신고 ${esc(OWNER_CONFIG.biz.mailOrder)}<br>사업장 주소 ${esc(OWNER_CONFIG.biz.address)}<br>고객센터 ${esc(OWNER_CONFIG.biz.tel)} (평일 10:00~18:00) · ${esc(OWNER_CONFIG.biz.email)}</p><p>상품 이미지는 AI로 만든 가상 인물입니다.</p><p>사주 풀이는 전통 명리학을 바탕으로 한 재미·참고용 콘텐츠이며, 미래를 확정적으로 예측하지 않습니다. 만 14세 미만은 보호자 동의 후 이용해 주세요.</p><p>© ${THIS_YEAR} 뷰온 ZIP · 운틈</p>`;
 
 /* ================= 18. 시작 ================= */
